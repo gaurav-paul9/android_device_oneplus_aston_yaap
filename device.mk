@@ -28,6 +28,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     sys.brightness.disable_gamma_conversion=true
 
+$(call soong_config_set_bool,surfaceflinger,supports_oplus_adfr,true)
 $(call soong_config_set,qtidisplay,pxlw_vendor_namespace,vendor/oneplus/aston)
 $(call soong_config_set_bool,qtidisplay,pxlw_hw_iris7,true)
 
@@ -90,6 +91,9 @@ $(call soong_config_set_bool,OPLUS_LINEAGE_VIBRATOR_HAL,USE_EFFECT_STREAM,true)
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8550-common/common.mk)
 
+# OplusParts
+$(call inherit-product, packages/apps/OplusParts/oplusparts.mk)
+
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/aston/aston-vendor.mk)
 
@@ -100,3 +104,5 @@ $(call inherit-product-if-exists, vendor/oplus/camera/camera-vendor.mk)
 # DT_NEEDED — see device/oneplus/astonc/apsfixup + extract-files.py .add_needed).
 PRODUCT_PACKAGES += \
     libapsfixup
+
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
